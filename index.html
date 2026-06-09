@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ko" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>서울 자운고등학교 급식 정보</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <!-- FontAwesome for Premium Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Vanilla CSS Link -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Floating Gradient Background Elements for Premium Glassmorphism Look -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+  <div class="bg-glow bg-glow-3"></div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header glass">
+      <div class="header-left">
+        <div class="school-logo">
+          <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+        <div class="school-info-text">
+          <span class="school-badge">자율형 공립고등학교</span>
+          <h1 id="school-title">서울 자운고등학교</h1>
+        </div>
+      </div>
+      <div class="header-right">
+        <button id="theme-toggle" class="btn-icon" aria-label="테마 전환" title="테마 전환">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <button id="settings-toggle" class="btn-icon" aria-label="API 설정" title="API 설정">
+          <i class="fa-solid fa-gear"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Date Navigation Panel -->
+    <section class="date-navigator-wrapper glass">
+      <div class="date-navigator">
+        <button id="prev-day" class="btn-nav" title="이전 날짜"><i class="fa-solid fa-chevron-left"></i></button>
+        <div class="date-display-container">
+          <button id="calendar-btn" class="btn-date">
+            <i class="fa-regular fa-calendar-days"></i>
+            <span id="current-date-text">2026년 06월 09일 (화)</span>
+          </button>
+          <input type="date" id="hidden-date-picker" style="display: none;">
+        </div>
+        <button id="next-day" class="btn-nav" title="다음 날짜"><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+      <div class="quick-nav-buttons">
+        <button id="go-today" class="btn-secondary btn-sm">오늘</button>
+      </div>
+    </section>
+
+    <!-- View Switcher -->
+    <div class="view-switcher-container glass">
+      <button id="view-mode-tray" class="btn-switcher active" data-mode="tray">
+        <i class="fa-solid fa-table-cells-large"></i> 비주얼 급식 식판
+      </button>
+      <button id="view-mode-list" class="btn-switcher" data-mode="list">
+        <i class="fa-solid fa-list-ul"></i> 상세 리스트 뷰
+      </button>
+    </div>
+
+    <!-- Main Content Grid -->
+    <main class="main-grid">
+      <!-- Meal Details Section (Left Column) -->
+      <section class="meal-section">
+        <!-- Loading State -->
+        <div id="meal-loading" class="meal-status-card glass" style="display: none;">
+          <div class="spinner"></div>
+          <p>오늘의 맛있는 급식을 불러오고 있습니다...</p>
+        </div>
+
+        <!-- Error State -->
+        <div id="meal-error" class="meal-status-card glass" style="display: none;">
+          <i class="fa-solid fa-triangle-exclamation error-icon"></i>
+          <h3>급식 정보를 불러오지 못했습니다</h3>
+          <p id="error-message">네트워크 연결 상태를 확인해주세요.</p>
+          <button id="retry-btn" class="btn-primary"><i class="fa-solid fa-rotate-right"></i> 다시 시도</button>
+        </div>
+
+        <!-- No Data State -->
+        <div id="meal-empty" class="meal-status-card glass" style="display: none;">
+          <i class="fa-solid fa-bowl-food empty-icon"></i>
+          <h3>급식 일정이 없습니다</h3>
+          <p>이날은 등록된 급식이 없습니다. 주말, 공휴일 또는 방학 기간일 수 있습니다.</p>
+        </div>
+
+        <!-- Meal Content (Present) -->
+        <div id="meal-content-area" style="display: block;">
+          <!-- Lunch Card -->
+          <article class="meal-card glass" id="lunch-card">
+            <div class="meal-card-header">
+              <div class="meal-type">
+                <i class="fa-solid fa-sun icon-lunch"></i>
+                <h2>중식</h2>
+              </div>
+              <div class="meal-meta">
+                <span class="calorie-badge" id="lunch-calories"><i class="fa-solid fa-fire"></i> -- Kcal</span>
+              </div>
+            </div>
+            <hr class="card-divider">
+            <div class="meal-card-body">
+              <!-- Visual Tray View -->
+              <div class="meal-tray-view" id="lunch-tray-view">
+                <div class="school-tray">
+                  <!-- Top compartments (Side dishes) -->
+                  <div class="tray-row tray-top-row">
+                    <div class="tray-compartment side-dish-1" id="lunch-tray-side1">
+                      <span class="compartment-label">반찬 1</span>
+                      <span class="food-emoji">🍳</span>
+                      <span class="food-name">--</span>
+                      <div class="tooltip">반찬 1 상세 정보</div>
+                    </div>
+                    <div class="tray-compartment side-dish-2" id="lunch-tray-side2">
+                      <span class="compartment-label">반찬 2</span>
+                      <span class="food-emoji">🥗</span>
+                      <span class="food-name">--</span>
+                      <div class="tooltip">반찬 2 상세 정보</div>
+                    </div>
+                    <div class="tray-compartment side-dish-3" id="lunch-tray-side3">
+                      <span class="compartment-label">반찬 3</span>
+                      <span class="food-emoji">🥬</span>
+                      <span class="food-name">--</span>
+                      <div class="tooltip">반찬 3 상세 정보</div>
+                    </div>
+                  </div>
+                  <!-- Bottom compartments (Rice, Soup, Dessert) -->
+                  <div class="tray-row tray-bottom-row">
+                    <div class="tray-compartment main-rice" id="lunch-tray-rice">
+                      <span class="compartment-label">밥</span>
+                      <span class="food-emoji">🍚</span>
+                      <span class="food-name">--</span>
+                      <div class="tooltip">밥 상세 정보</div>
+                    </div>
+                    <div class="tray-compartment dessert-slot" id="lunch-tray-dessert">
+                      <span class="compartment-label">후식</span>
+                      <span class="food-emoji">🍎</span>
+                      <span class="food-name">--</span>
+                      <div class="tooltip">후식 상세 정보</div>
+                    </div>
+                    <div class="tray-compartment main-soup" id="lunch-tray-soup">
+                      <span class="compartment-label">국</span>
+                      <span class="food-emoji">🍲</span>
+                      <span class="food-name">--</span>
+                      <div class="tooltip">국 상세 정보</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Text List View -->
+              <div class="meal-list-view" id="lunch-list-view" style="display: none;">
+                <ul class="dish-list" id="lunch-dish-list">
+                  <!-- Javascript will populate dishes here -->
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- Dinner Card (Optional, hidden by default if no data) -->
+          <article class="meal-card glass" id="dinner-card" style="display: none;">
+            <div class="meal-card-header">
+              <div class="meal-type">
+                <i class="fa-solid fa-moon icon-dinner"></i>
+                <h2>석식</h2>
+              </div>
+              <div class="meal-meta">
+                <span class="calorie-badge" id="dinner-calories"><i class="fa-solid fa-fire"></i> -- Kcal</span>
+              </div>
+            </div>
+            <hr class="card-divider">
+            <div class="meal-card-body">
+              <!-- Visual Tray View -->
+              <div class="meal-tray-view" id="dinner-tray-view">
+                <div class="school-tray">
+                  <!-- Top compartments -->
+                  <div class="tray-row tray-top-row">
+                    <div class="tray-compartment side-dish-1" id="dinner-tray-side1">
+                      <span class="compartment-label">반찬 1</span>
+                      <span class="food-emoji">🍳</span>
+                      <span class="food-name">--</span>
+                      <div class="tooltip">반찬 1 상세 정보</div>
+                    </div>
+                    <div class="tray-compartment side-dish-2" id="dinner-tray-side2">
+                      <span class="compartment-label">반찬 2</span>
+                      <span class="food-emoji">🥗</span>
+                      <span class="food-name">--</span>
+                      <div class="tooltip">반찬 2 상세 정보</div>
+                    </div>
+                    <div class="tray-compartment side-dish-3" id="dinner-tray-side3">
+                      <span class="compartment-label">반찬 3</span>
+                      <span class="food-emoji">🥬</span>
+                      <span class="food-name">--</span>
+                      <div class="tooltip">반찬 3 상세 정보</div>
+                    </div>
+                  </div>
+                  <!-- Bottom compartments -->
+                  <div class="tray-row tray-bottom-row">
+                    <div class="tray-compartment main-rice" id="dinner-tray-rice">
+                      <span class="compartment-label">밥</span>
+                      <span class="food-emoji">🍚</span>
+                      <span class="food-name">--</span>
+                      <div class="tooltip">밥 상세 정보</div>
+                    </div>
+                    <div class="tray-compartment dessert-slot" id="dinner-tray-dessert">
+                      <span class="compartment-label">후식</span>
+                      <span class="food-emoji">🍎</span>
+                      <span class="food-name">--</span>
+                      <div class="tooltip">후식 상세 정보</div>
+                    </div>
+                    <div class="tray-compartment main-soup" id="dinner-tray-soup">
+                      <span class="compartment-label">국</span>
+                      <span class="food-emoji">🍲</span>
+                      <span class="food-name">--</span>
+                      <div class="tooltip">국 상세 정보</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Text List View -->
+              <div class="meal-list-view" id="dinner-list-view" style="display: none;">
+                <ul class="dish-list" id="dinner-dish-list">
+                  <!-- Javascript will populate dishes here -->
+                </ul>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Sidebar Controls & Info (Right Column) -->
+      <aside class="sidebar-section">
+        <!-- Allergy Settings Card -->
+        <section class="sidebar-card glass" id="allergy-settings-card">
+          <div class="card-title-bar">
+            <i class="fa-solid fa-circle-exclamation text-primary"></i>
+            <h2>나의 알레르기 경고 설정</h2>
+          </div>
+          <p class="card-desc">해당하는 성분을 선택하시면, 오늘의 급식 메뉴에서 직관적으로 강조 및 경고 경보가 표시됩니다.</p>
+          
+          <div class="allergy-tags-container" id="allergy-tags">
+            <!-- JavaScript will populate checkboxes here -->
+          </div>
+          
+          <div class="allergy-actions">
+            <button id="clear-allergies" class="btn-text btn-xs"><i class="fa-solid fa-trash-can"></i> 전체 해제</button>
+            <button id="select-common-allergies" class="btn-text btn-xs"><i class="fa-solid fa-check"></i> 자주 찾는 설정</button>
+          </div>
+        </section>
+
+        <!-- Nutrition Dashboard Card -->
+        <section class="sidebar-card glass" id="nutrition-card">
+          <div class="card-title-bar">
+            <i class="fa-solid fa-chart-simple text-primary"></i>
+            <h2>영양 정보 분석</h2>
+          </div>
+          <div class="nutrition-content" id="nutrition-content-body">
+            <!-- JavaScript will draw circular gauges and detail text -->
+            <div class="nutrition-grid" id="nutrition-grid">
+              <!-- Grid items will go here -->
+            </div>
+          </div>
+        </section>
+
+        <!-- Origin Info Accordion -->
+        <section class="sidebar-card glass accordion-card" id="origin-card">
+          <button class="accordion-trigger" id="origin-accordion-trigger">
+            <span class="title-text"><i class="fa-solid fa-leaf text-primary"></i> 식재료 원산지 정보</span>
+            <i class="fa-solid fa-chevron-down accordion-icon"></i>
+          </button>
+          <div class="accordion-content" id="origin-content-body">
+            <div class="origin-list-wrapper" id="origin-list">
+              <!-- Raw origin contents formatted beautifully -->
+            </div>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <!-- Custom Modal for API Key Settings -->
+    <div class="modal-overlay" id="api-modal" style="display: none;">
+      <div class="modal-content glass">
+        <div class="modal-header">
+          <h3><i class="fa-solid fa-gear"></i> 시스템 설정</h3>
+          <button id="modal-close" class="btn-icon-close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="api-key-input">NEIS Open API 인증키 (KEY)</label>
+            <input type="text" id="api-key-input" placeholder="샘플 키 사용 중 (비워둘 시 sample key)">
+            <small class="form-help">본인만의 공식 API 인증키를 등록하면 더 안정적으로 급식 데이터를 로드할 수 있습니다. 입력된 정보는 브라우저 내부 저장소(LocalStorage)에 안전하게 저장됩니다.</small>
+          </div>
+          <div class="form-group">
+            <label>학교 기본 정보</label>
+            <div class="school-static-info">
+              <div><strong>소속 시도교육청:</strong> 서울특별시교육청 (B10)</div>
+              <div><strong>표준 학교코드:</strong> 자운고등학교 (7010703)</div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="save-settings" class="btn-primary">설정 저장</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    <p>© 2026 서울 자운고등학교 급식 정보 포털. 본 서비스는 네이스(NEIS) 교육정보 개방 포털 API의 실시간 데이터를 중계하여 시각화합니다.</p>
+  </footer>
+
+  <!-- Vanilla JS Link -->
+  <script src="app.js"></script>
+</body>
+</html>

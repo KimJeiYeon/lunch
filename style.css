@@ -1,0 +1,1305 @@
+/* ==========================================================================
+   서울 자운고등학교 급식 정보 - Premium CSS Design System (Vanilla CSS)
+   ========================================================================== */
+
+/* 1. CSS Variables & Theme Definitions */
+:root {
+  /* Font Family definitions */
+  --font-display: 'Outfit', 'Noto Sans KR', sans-serif;
+  --font-body: 'Noto Sans KR', sans-serif;
+  --font-serif: 'Gowun Batang', serif;
+
+  /* HSL Color Tokens - Dark Mode (Default) */
+  --bg-color-1: hsl(224, 25%, 8%);
+  --bg-color-2: hsl(244, 28%, 13%);
+  --text-main: hsl(210, 40%, 98%);
+  --text-muted: hsl(215, 20%, 65%);
+  --text-dim: hsl(215, 15%, 50%);
+  
+  --primary-rgb: 139, 92, 246; /* Violet */
+  --primary-color: rgb(var(--primary-rgb));
+  --primary-hover: hsl(263, 85%, 68%);
+  --primary-glow: rgba(139, 92, 246, 0.25);
+  
+  --success-color: hsl(142, 70%, 45%);
+  --warning-color: hsl(38, 92%, 50%);
+  --danger-color: hsl(350, 89%, 60%);
+  --danger-bg: rgba(239, 68, 68, 0.15);
+  
+  --glass-bg: rgba(16, 22, 38, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-shadow: rgba(0, 0, 0, 0.4);
+  --card-divider: rgba(255, 255, 255, 0.06);
+
+  --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  --transition-fast: all 0.15s ease-in-out;
+  --border-radius-lg: 20px;
+  --border-radius-md: 12px;
+  --border-radius-sm: 8px;
+}
+
+/* Light Mode Variables Override */
+html.light {
+  --bg-color-1: hsl(210, 40%, 95%);
+  --bg-color-2: hsl(218, 30%, 89%);
+  --text-main: hsl(222, 47%, 11%);
+  --text-muted: hsl(217, 19%, 35%);
+  --text-dim: hsl(215, 16%, 47%);
+  
+  --primary-rgb: 99, 102, 241; /* Indigo */
+  --primary-color: rgb(var(--primary-rgb));
+  --primary-hover: hsl(239, 84%, 67%);
+  --primary-glow: rgba(99, 102, 241, 0.18);
+  
+  --glass-bg: rgba(255, 255, 255, 0.65);
+  --glass-border: rgba(99, 102, 241, 0.15);
+  --glass-shadow: rgba(0, 0, 0, 0.06);
+  --card-divider: rgba(99, 102, 241, 0.1);
+}
+
+/* 2. Global Resets & Basics */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background: linear-gradient(135deg, var(--bg-color-1) 0%, var(--bg-color-2) 100%);
+  color: var(--text-main);
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  line-height: 1.6;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 3. Floating Decorative Glow Blobs */
+.bg-glow {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(100px);
+  z-index: -1;
+  opacity: 0.45;
+  pointer-events: none;
+  animation: float-glow 20s infinite ease-in-out alternate;
+}
+
+.bg-glow-1 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.4) 0%, rgba(0, 0, 0, 0) 70%);
+  top: -100px;
+  right: -100px;
+  animation-duration: 25s;
+}
+
+.bg-glow-2 {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.3) 0%, rgba(0, 0, 0, 0) 70%);
+  bottom: -200px;
+  left: -100px;
+  animation-duration: 30s;
+  animation-delay: -5s;
+}
+
+.bg-glow-3 {
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(236, 72, 153, 0.2) 0%, rgba(0, 0, 0, 0) 70%);
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation-duration: 18s;
+  animation-delay: -10s;
+}
+
+@keyframes float-glow {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(5%, 10%) scale(1.1); }
+  100% { transform: translate(-5%, -5%) scale(0.9); }
+}
+
+/* 4. Glassmorphism Utilities */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 32px 0 var(--glass-shadow);
+  border-radius: var(--border-radius-lg);
+  transition: var(--transition-smooth);
+}
+
+.glass:hover {
+  border-color: rgba(var(--primary-rgb), 0.25);
+  box-shadow: 0 12px 40px 0 rgba(var(--primary-rgb), 0.06);
+}
+
+/* 5. Layout Container */
+.app-container {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* 6. Header Section */
+.app-header {
+  padding: 1.25rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.school-logo {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-hover) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.5rem;
+  box-shadow: 0 4px 15px var(--primary-glow);
+  transform: rotate(-5deg);
+  transition: var(--transition-smooth);
+}
+
+.app-header:hover .school-logo {
+  transform: rotate(5deg) scale(1.08);
+}
+
+.school-info-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.school-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--primary-color);
+  letter-spacing: 1.5px;
+  margin-bottom: 2px;
+}
+
+#school-title {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.header-right {
+  display: flex;
+  gap: 0.75rem;
+}
+
+/* 7. Date Navigation Styling */
+.date-navigator-wrapper {
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.date-navigator {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.date-display-container {
+  position: relative;
+}
+
+.btn-date {
+  background: rgba(var(--primary-rgb), 0.08);
+  border: 1px solid rgba(var(--primary-rgb), 0.2);
+  border-radius: var(--border-radius-md);
+  color: var(--text-main);
+  padding: 0.65rem 1.25rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: var(--transition-fast);
+}
+
+.btn-date:hover {
+  background: rgba(var(--primary-rgb), 0.15);
+  border-color: var(--primary-color);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px var(--primary-glow);
+}
+
+.btn-date:active {
+  transform: translateY(0);
+}
+
+.btn-nav {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--border-radius-md);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--glass-border);
+  color: var(--text-main);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  transition: var(--transition-fast);
+}
+
+.btn-nav:hover {
+  background: var(--primary-color);
+  color: white;
+  border-color: var(--primary-color);
+  box-shadow: 0 4px 12px var(--primary-glow);
+  transform: scale(1.05);
+}
+
+.btn-nav:active {
+  transform: scale(0.95);
+}
+
+.quick-nav-buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* 8. Button Styles */
+.btn-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--border-radius-md);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--glass-border);
+  color: var(--text-main);
+  cursor: pointer;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-fast);
+}
+
+.btn-icon:hover {
+  background: rgba(var(--primary-rgb), 0.12);
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-hover) 100%);
+  color: white;
+  border: none;
+  border-radius: var(--border-radius-md);
+  padding: 0.75rem 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: 0 4px 15px var(--primary-glow);
+  transition: var(--transition-fast);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px var(--primary-glow);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--glass-border);
+  color: var(--text-main);
+  border-radius: var(--border-radius-md);
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--text-muted);
+}
+
+.btn-sm {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.85rem;
+  border-radius: var(--border-radius-sm);
+}
+
+.btn-text {
+  background: none;
+  border: none;
+  color: var(--primary-color);
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+  transition: var(--transition-fast);
+}
+
+.btn-text:hover {
+  color: var(--primary-hover);
+  text-decoration: underline;
+}
+
+/* 9. Grid Layout */
+.main-grid {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 900px) {
+  .main-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 10. Meal Card Styling */
+.meal-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.meal-status-card {
+  padding: 3rem 2rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  min-height: 250px;
+}
+
+.meal-status-card p {
+  color: var(--text-muted);
+  max-width: 400px;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid rgba(var(--primary-rgb), 0.1);
+  border-left-color: var(--primary-color);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.error-icon {
+  font-size: 2.5rem;
+  color: var(--danger-color);
+}
+
+.empty-icon {
+  font-size: 2.8rem;
+  color: var(--text-dim);
+}
+
+.meal-card {
+  padding: 1.5rem 1.75rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.meal-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.meal-type {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.meal-type h2 {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.icon-lunch { color: var(--warning-color); font-size: 1.3rem; }
+.icon-dinner { color: hsl(210, 80%, 70%); font-size: 1.3rem; }
+
+.calorie-badge {
+  background: rgba(var(--primary-rgb), 0.1);
+  border: 1px solid rgba(var(--primary-rgb), 0.2);
+  color: var(--primary-color);
+  padding: 0.35rem 0.75rem;
+  border-radius: 20px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.card-divider {
+  border: 0;
+  height: 1px;
+  background: var(--card-divider);
+  margin: 1.25rem 0;
+}
+
+/* Dish List Items */
+.dish-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.dish-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.85rem 1.25rem;
+  border-radius: var(--border-radius-md);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  transition: var(--transition-fast);
+}
+
+.dish-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.06);
+  transform: translateX(3px);
+}
+
+/* Light theme override for dish items */
+html.light .dish-item {
+  background: rgba(99, 102, 241, 0.02);
+  border: 1px solid rgba(99, 102, 241, 0.04);
+}
+html.light .dish-item:hover {
+  background: rgba(99, 102, 241, 0.06);
+  border-color: rgba(99, 102, 241, 0.1);
+}
+
+.dish-name {
+  font-weight: 500;
+  font-size: 1rem;
+}
+
+.dish-allergens {
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.allergen-badge {
+  font-size: 0.72rem;
+  padding: 0.2rem 0.45rem;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-muted);
+  font-weight: 500;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+html.light .allergen-badge {
+  background: rgba(0, 0, 0, 0.05);
+  border-color: rgba(0, 0, 0, 0.02);
+}
+
+/* Personal Allergy Warning Highlights */
+.dish-item.allergy-warning {
+  background: var(--danger-bg);
+  border: 1px dashed var(--danger-color);
+  animation: pulse-danger-border 2s infinite;
+}
+
+.dish-item.allergy-warning:hover {
+  background: rgba(239, 68, 68, 0.2);
+}
+
+@keyframes pulse-danger-border {
+  0% { border-color: rgba(239, 68, 68, 0.6); }
+  50% { border-color: rgba(239, 68, 68, 1); box-shadow: 0 0 8px rgba(239, 68, 68, 0.15); }
+  100% { border-color: rgba(239, 68, 68, 0.6); }
+}
+
+.dish-item.allergy-warning .dish-name {
+  color: var(--danger-color);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.dish-item.allergy-warning .dish-name::before {
+  content: "\f071";
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  font-size: 0.9rem;
+}
+
+.allergen-badge.allergy-match {
+  background: var(--danger-color);
+  color: white;
+  border-color: var(--danger-color);
+}
+
+/* 11. Sidebar Sections */
+.sidebar-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.sidebar-card {
+  padding: 1.5rem;
+}
+
+.card-title-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.5rem;
+}
+
+.card-title-bar h2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.card-title-bar i {
+  font-size: 1.1rem;
+}
+
+.text-primary {
+  color: var(--primary-color);
+}
+
+.card-desc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 1.25rem;
+  line-height: 1.5;
+}
+
+/* Allergy Selector Pills */
+.allergy-tags-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.allergy-checkbox-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 0.25rem;
+  border-radius: var(--border-radius-sm);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--glass-border);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: center;
+  user-select: none;
+  transition: var(--transition-fast);
+}
+
+.allergy-checkbox-label input[type="checkbox"] {
+  display: none;
+}
+
+.allergy-checkbox-label:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--text-dim);
+}
+
+.allergy-checkbox-label.selected {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: var(--danger-color);
+  color: var(--danger-color);
+  font-weight: 700;
+}
+
+html.light .allergy-checkbox-label.selected {
+  background: rgba(239, 68, 68, 0.1);
+  color: hsl(350, 80%, 45%);
+  border-color: hsl(350, 80%, 45%);
+}
+
+.allergy-actions {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--card-divider);
+  padding-top: 0.75rem;
+}
+
+.btn-xs {
+  font-size: 0.78rem;
+}
+
+/* Nutrition Cards */
+.nutrition-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+}
+
+.nutrition-item {
+  padding: 0.85rem 1rem;
+  border-radius: var(--border-radius-md);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  display: flex;
+  flex-direction: column;
+}
+
+.nutrition-name {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.nutrition-value {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+/* Accordion Styling (Origin Info) */
+.accordion-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.accordion-trigger {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  color: var(--text-main);
+  text-align: left;
+  transition: var(--transition-fast);
+}
+
+.accordion-trigger:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.accordion-trigger .title-text {
+  font-weight: 700;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.accordion-icon {
+  transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  color: var(--text-muted);
+}
+
+.accordion-card.open .accordion-icon {
+  transform: rotate(180deg);
+}
+
+.accordion-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.accordion-card.open .accordion-content {
+  max-height: 300px; /* Adjust as needed */
+  overflow-y: auto;
+}
+
+.origin-list-wrapper {
+  padding: 0 1.5rem 1.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--card-divider);
+  padding-top: 1rem;
+}
+
+.origin-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.25rem 0;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.04);
+}
+
+.origin-row:last-child {
+  border-bottom: none;
+}
+
+.origin-row span:last-child {
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+/* 12. Systems Configuration Modal */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  animation: fadeIn 0.25s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-content {
+  max-width: 500px;
+  width: 100%;
+  padding: 1.5rem 1.75rem;
+  animation: slideUp 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+@keyframes slideUp {
+  from { transform: translateY(30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+.modal-header h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-icon-close {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.btn-icon-close:hover {
+  color: var(--text-main);
+  transform: rotate(90deg);
+}
+
+.modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.form-group label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.form-group input[type="text"] {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--border-radius-md);
+  padding: 0.65rem 1rem;
+  color: var(--text-main);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  outline: none;
+  transition: var(--transition-fast);
+}
+
+.form-group input[type="text"]:focus {
+  border-color: var(--primary-color);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 10px var(--primary-glow);
+}
+
+.form-help {
+  font-size: 0.76rem;
+  color: var(--text-dim);
+  line-height: 1.4;
+}
+
+.school-static-info {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--border-radius-md);
+  padding: 0.75rem 1rem;
+  font-size: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  color: var(--text-muted);
+}
+
+.school-static-info strong {
+  color: var(--text-main);
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* 13. Footer Section */
+.app-footer {
+  text-align: center;
+  padding: 2rem 1rem 0.5rem 1rem;
+  margin-top: auto;
+  border-top: 1px solid var(--card-divider);
+}
+
+.app-footer p {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+}
+
+/* Micro-animations for Date Switch (Appended to active state changes) */
+@keyframes slideInFromRight {
+  from { transform: translateX(20px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideInFromLeft {
+  from { transform: translateX(-20px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.animate-slide-right {
+  animation: slideInFromRight 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+}
+
+.animate-slide-left {
+  animation: slideInFromLeft 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+}
+
+/* ==========================================================================
+   14. View Switcher & Visual Tray Component Styles
+   ========================================================================== */
+
+.view-switcher-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: -0.5rem auto 1rem auto;
+  padding: 0.35rem;
+  border-radius: 30px;
+  width: fit-content;
+  gap: 0.35rem;
+  border: 1px solid var(--glass-border);
+}
+
+.btn-switcher {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  padding: 0.5rem 1.25rem;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  transition: var(--transition-fast);
+}
+
+.btn-switcher:hover {
+  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+html.light .btn-switcher:hover {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.btn-switcher.active {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-hover) 100%);
+  color: white;
+  box-shadow: 0 4px 12px var(--primary-glow);
+}
+
+/* Metallic/Glass Tray Design */
+.school-tray {
+  background: linear-gradient(135deg, hsl(222, 18%, 13%) 0%, hsl(222, 18%, 7%) 100%);
+  border-radius: var(--border-radius-lg);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.03), 0 10px 30px rgba(0, 0, 0, 0.35);
+  margin-top: 0.5rem;
+  position: relative;
+}
+
+html.light .school-tray {
+  background: linear-gradient(135deg, hsl(210, 20%, 91%) 0%, hsl(210, 20%, 83%) 100%);
+  border-color: rgba(99, 102, 241, 0.12);
+  box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.8), 0 10px 25px rgba(99, 102, 241, 0.06);
+}
+
+.tray-row {
+  display: flex;
+  gap: 1rem;
+  width: 100%;
+}
+
+.tray-compartment {
+  position: relative;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 16px;
+  box-shadow: inset 0 5px 10px rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.02);
+  padding: 0.9rem 0.5rem 0.75rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  min-height: 125px;
+  text-align: center;
+}
+
+html.light .tray-compartment {
+  background: rgba(255, 255, 255, 0.48);
+  box-shadow: inset 0 3px 7px rgba(0, 0, 0, 0.09);
+  border-color: rgba(0, 0, 0, 0.03);
+}
+
+.tray-compartment:hover {
+  transform: translateY(-4px) scale(1.02);
+  background: rgba(var(--primary-rgb), 0.06);
+  border-color: rgba(var(--primary-rgb), 0.35);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2), 0 6px 18px var(--primary-glow);
+}
+
+html.light .tray-compartment:hover {
+  background: rgba(var(--primary-rgb), 0.04);
+}
+
+.side-dish-1, .side-dish-2, .side-dish-3 {
+  flex: 1;
+}
+
+.main-rice {
+  flex: 1.8;
+}
+
+.main-soup {
+  flex: 1.8;
+}
+
+.dessert-slot {
+  flex: 1.1;
+  background: rgba(0, 0, 0, 0.2);
+  min-height: 100px;
+  align-self: center;
+  border-radius: 12px;
+}
+
+html.light .dessert-slot {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.compartment-label {
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 5px;
+  position: absolute;
+  top: 8px;
+}
+
+.food-emoji {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1.5px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25), inset 0 2px 4px rgba(255, 255, 255, 0.05);
+  border-radius: 50%;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  user-select: none;
+  margin: 10px 0 2px 0;
+  overflow: hidden;
+}
+
+html.light .food-emoji {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(99, 102, 241, 0.18);
+  box-shadow: 0 4px 8px rgba(99, 102, 241, 0.05);
+}
+
+.side-dish-1 .food-emoji, .side-dish-2 .food-emoji, .side-dish-3 .food-emoji {
+  width: 65px;
+  height: 65px;
+  font-size: 1.8rem;
+}
+
+.main-rice .food-emoji, .main-soup .food-emoji {
+  width: 82px;
+  height: 82px;
+  font-size: 2.3rem;
+}
+
+.dessert-slot .food-emoji {
+  width: 56px;
+  height: 56px;
+  font-size: 1.6rem;
+}
+
+.food-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.tray-compartment:hover .food-emoji {
+  transform: scale(1.16) rotate(5deg);
+}
+
+.food-name {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 90%;
+  margin-top: 4px;
+}
+
+/* Tray Allergy Warning Pulse */
+.tray-compartment.allergy-warning {
+  border: 1px dashed var(--danger-color) !important;
+  background: rgba(239, 68, 68, 0.07) !important;
+  box-shadow: inset 0 5px 10px rgba(0, 0, 0, 0.45), 0 0 16px rgba(239, 68, 68, 0.25) !important;
+  animation: tray-pulse 2s infinite ease-in-out;
+}
+
+html.light .tray-compartment.allergy-warning {
+  background: rgba(239, 68, 68, 0.05) !important;
+  box-shadow: inset 0 3px 7px rgba(0, 0, 0, 0.09), 0 0 14px rgba(239, 68, 68, 0.2) !important;
+}
+
+@keyframes tray-pulse {
+  0% { box-shadow: inset 0 5px 10px rgba(0, 0, 0, 0.45), 0 0 10px rgba(239, 68, 68, 0.15); }
+  50% { box-shadow: inset 0 5px 10px rgba(0, 0, 0, 0.45), 0 0 22px rgba(239, 68, 68, 0.4); border-color: rgba(239, 68, 68, 0.9); }
+  100% { box-shadow: inset 0 5px 10px rgba(0, 0, 0, 0.45), 0 0 10px rgba(239, 68, 68, 0.15); }
+}
+
+.tray-compartment.allergy-warning .food-name {
+  color: var(--danger-color);
+  font-weight: 700;
+}
+
+.tray-compartment.allergy-warning::after {
+  content: "\f071";
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  font-size: 0.75rem;
+  color: var(--danger-color);
+  animation: alarm-bounce 0.6s infinite alternate;
+}
+
+@keyframes alarm-bounce {
+  from { transform: translateY(0); }
+  to { transform: translateY(-3px); }
+}
+
+/* Custom Tooltips for compartments */
+.tray-compartment .tooltip {
+  position: absolute;
+  bottom: 112%;
+  left: 50%;
+  transform: translateX(-50%) translateY(8px);
+  opacity: 0;
+  pointer-events: none;
+  background: rgba(16, 22, 38, 0.95);
+  border: 1px solid var(--glass-border);
+  color: white;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--border-radius-md);
+  font-size: 0.78rem;
+  width: 210px;
+  text-align: center;
+  z-index: 100;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  line-height: 1.4;
+}
+
+html.light .tray-compartment .tooltip {
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--text-main);
+  border-color: rgba(99, 102, 241, 0.25);
+  box-shadow: 0 8px 25px rgba(99, 102, 241, 0.08);
+}
+
+.tray-compartment:hover .tooltip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.tray-compartment .tooltip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 6px;
+  border-style: solid;
+  border-color: rgba(16, 22, 38, 0.95) transparent transparent transparent;
+}
+
+html.light .tray-compartment .tooltip::after {
+  border-color: rgba(255, 255, 255, 0.96) transparent transparent transparent;
+}
+
+.tooltip-title {
+  font-weight: 700;
+  margin-bottom: 4px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 3px;
+  color: white;
+}
+
+html.light .tooltip-title {
+  color: var(--text-main);
+  border-bottom-color: rgba(0, 0, 0, 0.06);
+}
+
+.tooltip-allergens {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  justify-content: center;
+  margin-top: 5px;
+}
+
+.tooltip-allergens span {
+  background: rgba(255, 255, 255, 0.06);
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+
+html.light .tooltip-allergens span {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.tooltip-allergens span.matched {
+  background: var(--danger-color);
+  color: white;
+  font-weight: 700;
+}
+
+/* Responsive adjustment for tray in mobile devices */
+@media (max-width: 580px) {
+  .school-tray {
+    padding: 0.85rem;
+    gap: 0.85rem;
+  }
+  .tray-row {
+    gap: 0.65rem;
+  }
+  .tray-compartment {
+    min-height: 105px;
+    padding: 0.7rem 0.3rem 0.5rem 0.3rem;
+  }
+  .food-emoji {
+    font-size: 1.8rem;
+    margin: 8px 0 2px 0;
+  }
+  .food-name {
+    font-size: 0.74rem;
+  }
+  .compartment-label {
+    font-size: 0.58rem;
+    top: 5px;
+  }
+}
